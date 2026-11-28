@@ -13,7 +13,7 @@ PostgreSQL (Lucid) · Japa. Déployé en conteneur Docker sur un VPS.
 Prérequis : Node ≥ 24, Docker (pour Postgres local).
 
 ```sh
-docker compose up -d       # Postgres local (localhost:5432)
+docker compose up -d       # Postgres local (localhost:5434)
 npm install
 cp .env.test.example .env.test
 docker compose exec postgres createdb -U kevin_dev kevin_dev_test
