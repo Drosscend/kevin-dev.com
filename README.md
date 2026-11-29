@@ -58,7 +58,8 @@ réseau `internal` que seule l'app atteint, volume `postgres_data`). Le
 `compose.yaml` de la racine, lui, ne sert qu'au Postgres de développement.
 Les migrations sont jouées au démarrage du conteneur ; endpoint de
 monitoring : `/health` ; les uploads vivent dans le volume `storage` monté
-sur `/app/storage`.
+sur `/app/storage`. L'image finale ne contient ni npm ni npx : toute commande
+dans le conteneur passe par `node` (`node ace …`).
 
 Aucun secret dans le dépôt : chaque variable est référencée en `${VAR}`
 dans le compose et renseignée côté plateforme de déploiement. Liste et
