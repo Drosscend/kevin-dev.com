@@ -80,7 +80,10 @@ export function contactPage(response: ApiResponse) {
 }
 
 export function cvPage(response: ApiResponse) {
-  return pageProps<{ contentHtml: string }>(response, 'cv')
+  return pageProps<{ cv: { introHtml: string; mainHtml: string[]; sideHtml: string[] } | null }>(
+    response,
+    'cv'
+  )
 }
 
 export function legalPage(response: ApiResponse) {

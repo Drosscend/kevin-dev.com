@@ -76,6 +76,44 @@ export default class SeoService {
         'addressCountry': 'FR',
       },
       'sameAs': ['https://github.com/Drosscend', 'https://www.linkedin.com/in/kveronesi'],
+      'worksFor': { '@type': 'Organization', 'name': 'STMS', 'url': 'https://www.stms.fr' },
+      'alumniOf': [
+        {
+          '@type': 'CollegeOrUniversity',
+          'name': 'Université Toulouse - Jean Jaurès',
+          'url': 'https://www.univ-tlse2.fr',
+        },
+        { '@type': 'CollegeOrUniversity', 'name': 'IUT de Blagnac' },
+      ],
+      'knowsLanguage': ['fr', 'en', 'es'],
+      'knowsAbout': [
+        'TypeScript',
+        'React',
+        'Next.js',
+        'AdonisJS',
+        'Node.js',
+        'PostgreSQL',
+        'Model Context Protocol',
+        'AI agents',
+        'SAP',
+        'Precisely Evolve',
+        'Docker',
+      ],
+    }
+  }
+
+  /**
+   * Wraps the person in the page type search engines read as the
+   * profile of that person, rather than as a page that mentions them.
+   */
+  static profilePage(person: JsonLd, path: string): JsonLd {
+    const { '@context': context, ...mainEntity } = person
+
+    return {
+      '@context': context,
+      '@type': 'ProfilePage',
+      'url': this.absolute(path),
+      mainEntity,
     }
   }
 

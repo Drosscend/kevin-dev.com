@@ -25,8 +25,8 @@ Elle relie articles, projets et talks entre eux et a sa propre page publique.
 
 **Catégorie** : classe les articles, et seulement eux.
 
-**Entrée de parcours** : ligne du CV (formation ou poste), affichée sur
-l'accueil et sur la page CV, ordonnée à la main par sa position.
+**Entrée de parcours** : ligne du parcours (formation ou poste), affichée sur
+l'accueil, ordonnée à la main par sa position.
 
 **Média** : fichier téléversé, décliné en variantes par le traitement d'image.
 Sert de couverture, de logo de technologie, ou d'illustration dans un contenu.

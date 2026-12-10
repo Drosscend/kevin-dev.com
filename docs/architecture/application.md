@@ -152,6 +152,22 @@ Le registre `#generated/controllers` est régénéré par `npm run dev` et
 `npm run codegen` (ni par les tests, ni par le build) : un controller
 dans `app/blog/controllers/` devient `controllers.blog.<Nom>`.
 
+## Page CV
+
+Le CV est un Markdown édité dans l'admin, rendu par `layoutCv`
+(`src/pages/cv_document.ts`) en deux colonnes : la page web et le PDF imprimé
+depuis le navigateur partagent la même composition (`inertia/css/cv.css`).
+Le Markdown suit une convention que la mise en page lit :
+
+- les paragraphes avant le premier `##` forment l'introduction ;
+- `##` ouvre une section ; Compétences, Certifications, Langues, Prises de
+  parole, Centres d'intérêt et Contact (et leurs titres anglais) vont dans la
+  colonne latérale, tout le reste dans la principale. Un titre renommé retombe
+  dans la colonne principale ;
+- `###` ouvre une entrée « Intitulé · Organisation », suivie d'une ligne
+  « dates · contrat · lieu » ;
+- un paragraphe fait seulement de `code` en ligne est la stack de l'entrée.
+
 ## Client Inertia
 
 - Le SSR est actif partout sauf `admin/*` (`config/inertia.ts`).

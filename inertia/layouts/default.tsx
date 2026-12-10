@@ -90,12 +90,12 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-col">
       <a
         href="#main"
-        className="bg-primary text-primary-foreground sr-only z-50 rounded-md px-4 py-2 font-medium focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="bg-primary text-primary-foreground sr-only z-50 rounded-md px-4 py-2 font-medium focus:not-sr-only focus:fixed focus:top-3 focus:left-3 print:hidden"
       >
         {messages.nav.skipToContent}
       </a>
 
-      <header className="bg-background/85 sticky top-0 z-40 backdrop-blur-sm">
+      <header className="bg-background/85 sticky top-0 z-40 backdrop-blur-sm print:hidden">
         {translated && (
           <LanguageSuggestion
             targetLocale={locale === 'fr' ? 'en' : 'fr'}
@@ -191,7 +191,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           {children}
         </main>
       </HoverPreviewProvider>
-      <footer className="border-t">
+      <footer className="border-t print:hidden">
         <div className="text-muted-foreground mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-9 text-sm">
           <nav aria-label={messages.nav.secondary} className="flex flex-wrap gap-x-5 gap-y-3">
             {navigation.map((item) => (

@@ -104,8 +104,8 @@ test.group('CV et mentions légales', (group) => {
     const response = await client.get('/cv').withInertia()
 
     response.assertStatus(200)
-    const { contentHtml } = cvPage(response)
-    assert.include(contentHtml, '<h2 id="parcours">Parcours</h2>')
+    const { cv } = cvPage(response)
+    assert.include(cv?.mainHtml[0], '<h2 id="parcours">Parcours</h2>')
   })
 
   test('le PDF absent répond 404', async ({ client }) => {

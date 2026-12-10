@@ -1,0 +1,433 @@
+/* CV page: the rendered Markdown set in two columns on screen, and the
+   same composition printed as the A4 PDF of the CV. */
+
+@layer components {
+  .cv {
+    --cv-side: 16.5rem;
+    --cv-gap: 4.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--cv-side);
+    column-gap: var(--cv-gap);
+    padding-block: 4.5rem 7rem;
+  }
+
+  .cv > header {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: end;
+    row-gap: 1.75rem;
+    padding-bottom: 2.25rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--foreground);
+  }
+
+  .cv h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .cv-role {
+    margin-top: 0.875rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .cv-photo {
+    display: none;
+  }
+
+  .cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: 2rem;
+  }
+
+  .cv address {
+    font-style: normal;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .cv address .print-only {
+    display: none;
+  }
+
+  .cv :is(address, section, .cv-intro) a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+    text-underline-offset: 0.2em;
+    transition:
+      text-decoration-color 0.15s,
+      color 0.15s;
+  }
+
+  .cv :is(address, section, .cv-intro) a:hover {
+    color: var(--primary);
+    text-decoration-color: currentColor;
+  }
+
+  .cv :is(section, .cv-intro) a {
+    font-weight: 500;
+  }
+
+  .cv a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .cv-main,
+  .cv-side {
+    min-width: 0;
+  }
+
+  .cv section + section,
+  .cv-intro + section {
+    margin-top: 3.25rem;
+  }
+
+  .cv-intro p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .cv-intro p + p {
+    margin-top: 0.875rem;
+  }
+
+  .cv h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    scroll-margin-top: 6rem;
+  }
+
+  .cv h2::before {
+    content: '';
+    flex: none;
+    width: 18px;
+    height: 2px;
+    background: var(--primary);
+  }
+
+  .cv h2 + * {
+    margin-top: 1.25rem;
+  }
+
+  .cv h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    scroll-margin-top: 6rem;
+  }
+
+  .cv * + h3 {
+    margin-top: 2rem;
+  }
+
+  .cv h2 + h3 {
+    margin-top: 1.5rem;
+  }
+
+  .cv h3 + p {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  .cv :is(p, li) {
+    text-wrap: pretty;
+  }
+
+  .cv strong {
+    font-weight: 600;
+  }
+
+  .cv-main p {
+    line-height: 1.65;
+  }
+
+  .cv-main * + :is(p, ul) {
+    margin-top: 0.75rem;
+  }
+
+  .cv-main h3 + p + p {
+    margin-top: 0.625rem;
+  }
+
+  .cv-main ul {
+    padding-left: 1.125rem;
+    list-style: disc;
+  }
+
+  .cv-main li {
+    line-height: 1.6;
+  }
+
+  .cv-main li + li {
+    margin-top: 0.375rem;
+  }
+
+  .cv-main li::marker {
+    color: var(--muted-foreground);
+    font-size: 0.8em;
+  }
+
+  /* An entry's stack: a paragraph made of inline code only. */
+  .cv p:has(> code:first-child):not(:has(> :not(code))) {
+    margin-top: 0.625rem;
+    line-height: 1.8;
+    color: var(--muted-foreground);
+  }
+
+  .cv code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .cv code + code::before {
+    content: '·' / '';
+    margin-right: 0.5em;
+  }
+
+  .cv-side {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .cv-side * + p {
+    margin-top: 0.625rem;
+  }
+
+  .cv-side * + ul {
+    margin-top: 1.25rem;
+  }
+
+  .cv-side li + li {
+    margin-top: 0.625rem;
+  }
+
+  .cv-side section a {
+    font-weight: inherit;
+  }
+
+  @media screen and (max-width: 767px) {
+    .cv {
+      display: block;
+      padding-block: 3rem 5rem;
+    }
+
+    .cv > header {
+      display: block;
+      padding-bottom: 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .cv h1 {
+      font-size: 2.5rem;
+    }
+
+    .cv address {
+      margin-top: 1.25rem;
+    }
+
+    .cv-actions {
+      flex-direction: column;
+      margin-top: 1.75rem;
+    }
+
+    .cv-intro p {
+      font-size: 1.0625rem;
+    }
+
+    .cv-side {
+      margin-top: 3.25rem;
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) and (max-width: 1023px) {
+    .cv {
+      --cv-side: 14rem;
+      --cv-gap: 3rem;
+    }
+
+    .cv h1 {
+      font-size: 3rem;
+    }
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 15mm 14mm;
+
+    @bottom-right {
+      content: counter(page) ' / ' counter(pages);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 7pt;
+      color: #8a8a86;
+    }
+  }
+
+  html:is(:root, .dark) {
+    color-scheme: light;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.24 0.005 106);
+    --primary: oklch(0.46 0.15 20);
+    --muted-foreground: oklch(0.48 0.008 106);
+    --border: oklch(0.88 0.004 106);
+  }
+
+  html:has(.cv) {
+    font-size: 8.3pt;
+  }
+
+  .cv-actions {
+    display: none;
+  }
+
+  .cv {
+    --cv-side: 47mm;
+    --cv-gap: 8mm;
+    padding: 0;
+  }
+
+  .cv > header {
+    padding-bottom: 5mm;
+    margin-bottom: 6.5mm;
+    row-gap: 0;
+    border-bottom-width: 0.75pt;
+  }
+
+  .cv h1 {
+    font-size: 25pt;
+    letter-spacing: normal;
+  }
+
+  .cv-role {
+    margin-top: 2.5mm;
+    font-size: 11pt;
+  }
+
+  .cv-identity {
+    display: flex;
+    align-items: center;
+    gap: 6mm;
+  }
+
+  .cv-photo {
+    display: block;
+    width: 21mm;
+    height: 26mm;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: 1.5mm;
+  }
+
+  .cv address {
+    font-size: 8pt;
+    line-height: 1.55;
+  }
+
+  .cv address .print-only {
+    display: block;
+  }
+
+  .cv :is(address, section, .cv-intro) a {
+    text-decoration: none;
+    font-weight: inherit;
+  }
+
+  .cv-intro p {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .cv-intro p + p {
+    margin-top: 2mm;
+  }
+
+  .cv section + section,
+  .cv-intro + section {
+    margin-top: 6.5mm;
+  }
+
+  .cv h2 + * {
+    margin-top: 3mm;
+  }
+
+  .cv * + h3 {
+    margin-top: 4.5mm;
+  }
+
+  .cv h2 + h3 {
+    margin-top: 3mm;
+  }
+
+  .cv h3 {
+    font-size: 1.125rem;
+    letter-spacing: normal;
+  }
+
+  .cv-main p {
+    line-height: 1.5;
+  }
+
+  .cv-main li {
+    line-height: 1.45;
+  }
+
+  .cv-main * + :is(p, ul) {
+    margin-top: 1.5mm;
+  }
+
+  .cv-main li + li {
+    margin-top: 0.8mm;
+  }
+
+  .cv p:has(> code:first-child):not(:has(> :not(code))) {
+    margin-top: 1.5mm;
+    line-height: 1.5;
+  }
+
+  .cv-side {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .cv-side * + ul {
+    margin-top: 3mm;
+  }
+
+  .cv-side li + li {
+    margin-top: 1.5mm;
+  }
+
+  .cv :is(h2, h3, h3 + p) {
+    break-after: avoid;
+  }
+
+  .cv :is(li, h3 + p + p, .cv-side section) {
+    break-inside: avoid;
+  }
+
+  .cv :is(p, li) {
+    orphans: 3;
+    widows: 3;
+  }
+}

@@ -183,4 +183,14 @@ test.group('SEO', (group) => {
     )
     assert.equal(meta.jsonLd[0]['@type'], 'Person')
   })
+
+  test('le CV se présente comme la page de profil de Kévin', async ({ client, assert }) => {
+    const response = await client.get('/cv')
+
+    response.assertStatus(200)
+    const head = response.text().split('</head>')[0]
+    assert.include(head, '<title data-inertia>CV de Kévin Véronési, développeur full-stack et IA')
+    assert.include(head, '"@type":"ProfilePage"')
+    assert.include(head, '"mainEntity":{"@type":"Person","name":"Kévin Véronési"')
+  })
 })

@@ -80,10 +80,12 @@
     "technologies": "Technologies abordées"
   },
   "cv": {
-    "title": "CV",
-    "metaDescription": "Parcours, formations et expériences de Kévin Véronési, développeur full-stack et consultant IA.",
+    "metaTitle": "CV de Kévin Véronési, développeur full-stack et IA",
+    "metaDescription": "CV de Kévin Véronési, développeur full-stack et IA chez STMS à Toulouse : TypeScript, React, agents IA et SAP, Master MIASHS mention très bien, projets et contact.",
     "download": "Télécharger le CV (PDF)",
-    "empty": "Le CV n'est pas encore disponible dans cette langue."
+    "empty": "Le CV n'est pas encore disponible dans cette langue.",
+    "role": "Développeur full-stack et IA",
+    "location": "Toulouse, France"
   },
   "legal": {
     "title": "Mentions légales",
